@@ -24,9 +24,15 @@ object ServerStorage {
         storageListeners.remove(listener)
     }
 
-    fun callListeners(obj: Any) {
+    fun callUpdateListeners(obj: Any) {
         storageListeners.forEach {
             runCatching { it.objectUpdated(obj) }.onFailure { it.printStackTrace() }
+        }
+    }
+
+    fun callDeleteListeners(obj: Any) {
+        storageListeners.forEach {
+            runCatching { it.objectDeleted(obj) }.onFailure { it.printStackTrace() }
         }
     }
 
